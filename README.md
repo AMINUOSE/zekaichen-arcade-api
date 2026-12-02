@@ -8,9 +8,10 @@ The API is only meant to be called by the SvelteKit server of the frontend, neve
 
 ```sh
 npm install
-cp .env.example .env   # then fill in the values
 npm run dev
 ```
+
+Before `npm run dev`, create a file named `.env` in the project folder with these variables:
 
 | Variable | What it is |
 | --- | --- |
