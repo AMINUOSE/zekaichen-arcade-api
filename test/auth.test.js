@@ -3,7 +3,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 
 // Tests use their own database so real accounts are never touched
-process.env.DB_NAME = 'arcade_test';
+process.env.DB_NAME = 'arcade_test_auth';
 
 const { app } = await import('../src/app.js');
 const { connectDb, closeDb } = await import('../src/db.js');

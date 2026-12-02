@@ -31,3 +31,8 @@ export const loginSchema = z.object({
   email,
   password: z.string().min(1, 'Password is required').max(72),
 });
+
+export const shotSchema = z.object({
+  x: z.number().int().min(0).max(9),
+  y: z.number().int().min(0).max(9),
+});

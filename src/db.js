@@ -13,6 +13,8 @@ export async function connectDb() {
 
   await db.collection('users').createIndex({ email: 1 }, { unique: true });
   await db.collection('sessions').createIndex({ tokenHash: 1 }, { unique: true });
+  await db.collection('games').createIndex({ status: 1, createdAt: -1 });
+  await db.collection('games').createIndex({ 'players.userId': 1, createdAt: -1 });
   // MongoDB deletes a session once its expiresAt has passed
   await db.collection('sessions').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
