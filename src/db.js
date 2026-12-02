@@ -1,0 +1,28 @@
+import { MongoClient } from 'mongodb';
+
+let client;
+let db;
+
+/** Connects to MongoDB once and makes sure the indexes the app relies on exist. */
+export async function connectDb() {
+  if (db) return db;
+
+  client = new MongoClient(process.env.MONGODB_URI);
+  await client.connect();
+  db = client.db(process.env.DB_NAME || 'arcade');
+
+  await db.collection('users').createIndex({ email: 1 }, { unique: true });
+
+  return db;
+}
+
+export function getDb() {
+  if (!db) throw new Error('Database is not connected yet');
+  return db;
+}
+
+export async function closeDb() {
+  await client?.close();
+  client = undefined;
+  db = undefined;
+}
