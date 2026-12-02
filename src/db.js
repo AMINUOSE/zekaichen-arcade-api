@@ -12,6 +12,9 @@ export async function connectDb() {
   db = client.db(process.env.DB_NAME || 'arcade');
 
   await db.collection('users').createIndex({ email: 1 }, { unique: true });
+  await db.collection('sessions').createIndex({ tokenHash: 1 }, { unique: true });
+  // MongoDB deletes a session once its expiresAt has passed
+  await db.collection('sessions').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
   return db;
 }
